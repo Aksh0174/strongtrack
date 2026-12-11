@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>StrongTrack | Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css?v=2">
+</head>
+
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-btn" id="login-theme-toggle" onclick="toggleTheme()"
+        style="position: absolute; top: 20px; right: 20px; z-index: 10; border-radius: 50%; width: 45px; height: 45px; padding: 0;"
+        aria-label="Toggle Theme">🌓</button>
+
+    <!-- 🟢 1. MAIN LOGIN / SIGNUP CARD -->
+    <div class="card" id="main-container">
+        <div class="brand">
+            <span class="brand-logo">StrongTrack</span>
+            <span class="brand-tagline">Performance Logger</span>
+        </div>
+        <div class="form-title" id="form-title">Create your account</div>
+
+        <div class="field-group">
+            <label class="field-label">Email Address</label>
+            <div class="input-wrap"><input type="email" id="email" placeholder="athlete@example.com"></div>
+        </div>
+
+        <div class="field-group">
+            <label class="field-label">Password</label>
+            <div class="input-wrap">
+                <input type="password" id="password" class="pw-input"
+                    placeholder="Min 8 chars, 1 upper, 1 num, 1 symbol">
+                <button class="pw-toggle" type="button" onclick="togglePassword('password', this)"
+                    aria-label="Toggle password visibility">
+                    <svg id="eye-icon-password" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="signup-fields">
+            <div class="field-group">
+                <label class="field-label">Full Name</label>
+                <div class="input-wrap"><input type="text" id="firstName" placeholder="Your Full name"></div>
+            </div>
+            <div class="field-group">
+                <label class="field-label">Gender</label>
+                <div class="input-wrap">
+                    <select id="gender">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                        <option value="Prefer not to say">Prefer not to say</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row-inputs">
+                <div class="field-group"><label class="field-label">Height (ft)</label>
+                    <div class="input-wrap"><input type="number" id="feet" placeholder="Feet"></div>
+                </div>
+                <div class="field-group"><label class="field-label">Inches</label>
+                    <div class="input-wrap"><input type="number" id="inches" placeholder="In"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW: Right-aligned Forgot Password Link -->
+        <div id="forgot-pw-link" onclick="showForgotPasswordForm()"
+            style="display: none; text-align: right; width: 100%; margin-top: -5px; margin-bottom: 20px; font-size: 13px; color: #9ca3af; cursor: pointer;">
+            Forgot Password? <span class="beta-badge">BETA</span>
+        </div>
+        
+        <button class="btn-primary" id="main-btn" onclick="handleSubmit()">Get Started</button>
+        <div class="toggle-link" id="toggle" onclick="toggleForm()">Already have an account? <span>Log In</span></div>
+        </div>
+
+    <!-- 🟢 2. REQUEST RESET EMAIL CARD (Hidden by default) -->
+    <div class="card" id="forgot-request-container" style="display: none;">
+        <div class="brand">
+            <span class="brand-logo">StrongTrack</span>
+            <span class="brand-tagline">Account Recovery</span>
+        </div>
+        <div class="form-title">Reset Password</div>
+        <p class="beta-note">
+            Beta: Email delivery is currently restricted to verified test accounts while custom domain setup is in progress.
+        </p>
+        <div class="field-group">
+            <label class="field-label">Enter your account email</label>
+            <div class="input-wrap"><input type="email" id="forgotEmail" placeholder="athlete@example.com"></div>
+        </div>
+
+        <button class="btn-primary" onclick="requestPasswordReset()">Send Reset Link</button>
+        <div class="toggle-link" onclick="backToLogin()" style="margin-top: 15px;">Back to <span>Log In</span></div>
+        <p id="forgotStatusMsg" style="margin-top: 15px; text-align: center; font-size: 14px;"></p>
+    </div>
+
+
+    <!-- 🟢 3. CREATE NEW PASSWORD CARD -->
+    <div class="card" id="resetPasswordContainer" style="display: none;">
+        <div class="brand">
+            <span class="brand-logo">StrongTrack</span>
+            <span class="brand-tagline">Account Recovery</span>
+        </div>
+        <div class="form-title">Create New Password</div>
+    
+        <div class="field-group">
+            <label class="field-label">New Password</label>
+            <div class="input-wrap">
+                <input type="password" id="newPasswordInput" class="pw-input" placeholder="Min 8 chars">
+                <!-- 🟢 ADDED: Eye Icon Toggle -->
+                <button class="pw-toggle" type="button" onclick="togglePassword('newPasswordInput', this)"
+                    aria-label="Toggle password visibility">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    
+        <button class="btn-primary" onclick="submitNewPassword()">Save Password</button>
+        <p id="resetStatusMsg" style="margin-top: 15px; text-align: center; font-size: 14px;"></p>
+    </div>
+
+
+    <!-- Undo Toast -->
+    <div id="undo-toast">
+        <span>Workout deleted.</span>
+        <button id="undo-btn">Undo</button>
+    </div>
+
+    <script src="/app.js" charset="UTF-8"></script>
+</body>
+
+</html>

@@ -1,0 +1,1 @@
+ALTER TABLE `workouts` ADD `set_data` text;

@@ -1,0 +1,17 @@
+name = "workout-tracker"
+main = "src/index.ts"
+compatibility_date = "2026-04-26"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "strongtrack-db"
+database_id = "a23dedce-2502-4140-b638-227450a43661"
+
+[assets]
+directory = "public"
+
+[ai]
+binding = "AI"
+
+[triggers]
+crons = ["29 18 * * *"] # Runs every day at 11:59 PM IST
